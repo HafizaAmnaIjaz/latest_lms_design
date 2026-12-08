@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-app-screen="app-course.html"><head>
+<base href="../../">
+<link rel="stylesheet" href="assets/css/shared/preloader.css?v=20261127-complete-01">
+<script src="assets/js/shared/preloader.js?v=20261127-complete-01"></script>
+<link rel="stylesheet" href="assets/css/shared/logout-confirm.css?v=20261127-complete-01">
+<script defer src="assets/js/shared/logout-confirm.js?v=20261127-complete-01"></script>
+
+
+<script>for(const method of ['replaceState','pushState']){const original=history[method].bind(history);history[method]=function(state,title,url){return original(state,title,typeof url==='string'&&/^[?#]/.test(url)?new URL(url,location.href).href:url)}}</script>
+<script src="assets/js/shared/package-paths.js?v=20261127-complete-01"></script>
+<script data-view-defaults>
+(()=>{const defaults=new URLSearchParams(""),url=new URL(location.href);for(const [key,value]of defaults)if(!url.searchParams.has(key))url.searchParams.set(key,value);if(url.href!==location.href)history.replaceState(null,'',url.href)})();
+</script>
+<!-- HEXALABS | APP SCREEN | app/screens/app-course.html | Current source: app-course.html | Assets and data are shared once at package /assets. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Course details · Student App</title><script src="assets/js/shared/theme.js?v=20261127-complete-01"></script><link rel="stylesheet" href="assets/css/mobile-app/app-public.css?v=20261127-complete-01"><meta name="hexalabs-build" content="20261127-complete-01"></head>
+<body data-public-page="course"><div id="public-root">
+<!-- Default public app view. assets/js/mobile-app/app-public.js?v=20261126-discovery-cards binds actions and applies the selected course. -->
+<div class="public-shell">
+<header class="public-header">
+<a class="public-icon-button" href="app/screens/app-explore.html" aria-label="Back">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m14 6-6 6 6 6">
+</path>
+</svg>
+</a>
+<span class="public-header-title">Course details</span>
+<div class="public-header-actions">
+<button class="public-icon-button" type="button" data-theme-toggle="" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg data-theme-icon="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z">
+</path>
+</svg>
+</button>
+<a class="public-login-link" href="app/screens/login.html?mode=app&amp;portal=student&amp;course=ielts">Log in</a>
+</div>
+</header>
+<main class="public-main public-course-page">
+<div class="public-course-hero">
+<img src="assets/images/course-thumbnail-language.png" alt="IELTS course">
+</div>
+<div class="course-intro">
+<p class="public-eyebrow">Language &amp; communication</p>
+<h1 class="public-title">IELTS</h1>
+<p class="public-subtitle">Develop your reading, listening, writing and speaking through guided practice and clear learning goals.</p>
+</div>
+<dl class="public-course-facts">
+<div>
+<dt>Duration</dt>
+<dd>1 month</dd>
+</div>
+<div>
+<dt>Modules</dt>
+<dd>3 <small>learning areas</small>
+</dd>
+</div>
+<div>
+<dt>Lessons</dt>
+<dd>15 <small>in the outline</small>
+</dd>
+</div>
+</dl>
+<section class="public-section">
+<h2>What you’ll learn</h2>
+<details class="public-module">
+<summary>
+<span class="public-module-number">01</span>
+<span>Reading<small>9 lessons</small>
+</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m7 10 5 5 5-5">
+</path>
+</svg>
+</summary>
+<ul>
+<li>Finding the main idea</li>
+<li>Scanning for specific information</li>
+<li>Skimming a passage</li>
+<li>Understanding context</li>
+<li>Connecting ideas</li>
+<li>Recognising a writer’s purpose</li>
+<li>Making inferences</li>
+<li>Timed reading practice</li>
+<li>Reading review</li>
+</ul>
+</details>
+<details class="public-module">
+<summary>
+<span class="public-module-number">02</span>
+<span>Listening<small>3 lessons</small>
+</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m7 10 5 5 5-5">
+</path>
+</svg>
+</summary>
+<ul>
+<li>Listening for key details</li>
+<li>Understanding speaker intent</li>
+<li>Listening practice &amp; review</li>
+</ul>
+</details>
+<details class="public-module">
+<summary>
+<span class="public-module-number">03</span>
+<span>Writing<small>3 lessons</small>
+</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m7 10 5 5 5-5">
+</path>
+</svg>
+</summary>
+<ul>
+<li>Planning a clear response</li>
+<li>Building coherent paragraphs</li>
+<li>Writing review &amp; feedback</li>
+</ul>
+</details>
+</section>
+<section class="public-section">
+<h2>Your course instructor</h2>
+<div class="public-instructor">
+<img src="assets/images/trainer-ayesha-sample.png" alt="Ayesha Ahmed">
+<div>
+<strong>Ayesha Ahmed</strong>
+<small>Language &amp; communication</small>
+</div>
+</div>
+</section>
+<section class="public-section">
+<h2>Joining this course</h2>
+<p class="public-admission-note">Register your interest or request a demo first. Admissions will confirm fees, available batches and the delivery mode before enrollment.</p>
+<div class="public-account-prompt">
+<div>New to the learning app?<small>Create your student account.</small>
+</div>
+<a class="public-text-link" href="app/screens/signup.html?mode=app&amp;course=ielts">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</a>
+</div>
+</section>
+<div class="public-course-actions">
+<a class="public-button" href="app/screens/app-request.html?course=ielts&amp;intent=enroll">Register for course</a>
+<a class="public-button secondary" href="app/screens/app-request.html?course=ielts&amp;intent=demo">Request demo</a>
+</div>
+</main>
+</div>
+</div><noscript><p>Please enable JavaScript to explore the app. <a href="app/screens/login.html?mode=app&amp;portal=student">Log in</a> or <a href="app/screens/signup.html?mode=app">sign up</a>.</p></noscript><script src="assets/js/shared/student-quiz-data.js?v=20261127-complete-01"></script><script src="assets/js/shared/student-course-data.js?v=20261127-complete-01"></script><script src="assets/js/mobile-app/app-public.js?v=20261127-complete-01"></script><script src="assets/js/shared/theme-toggle-icons.js?v=20261127-complete-01"></script></body></html>

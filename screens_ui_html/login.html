@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-app-screen="login.html">
+<base href="../../">
+<link rel="stylesheet" href="assets/css/shared/preloader.css?v=20261127-complete-01">
+<script src="assets/js/shared/preloader.js?v=20261127-complete-01"></script>
+<link rel="stylesheet" href="assets/css/shared/logout-confirm.css?v=20261127-complete-01">
+<script defer src="assets/js/shared/logout-confirm.js?v=20261127-complete-01"></script>
+
+
+<script>for(const method of ['replaceState','pushState']){const original=history[method].bind(history);history[method]=function(state,title,url){return original(state,title,typeof url==='string'&&/^[?#]/.test(url)?new URL(url,location.href).href:url)}}</script>
+<script src="assets/js/shared/package-paths.js?v=20261127-complete-01"></script>
+<script data-view-defaults>
+(()=>{const defaults=new URLSearchParams("mode=app&portal=student"),url=new URL(location.href);for(const [key,value]of defaults)if(!url.searchParams.has(key))url.searchParams.set(key,value);if(url.href!==location.href)history.replaceState(null,'',url.href)})();
+</script>
+<!-- HEXALABS | APP SCREEN | app/screens/login.html | Current source: login.html | Assets and data are shared once at package /assets. -->
+
+<meta charset="utf-8"><meta name="hexalabs-build" content="20261127-complete-01">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hexalabs · Sign in</title><link rel="stylesheet" href="assets/css/shared/theme.css?v=20261127-complete-01"><script src="assets/js/shared/theme.js?v=20261127-complete-01"></script>
+<link rel="stylesheet" href="assets/css/shared/auth-screen.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/shared/theme.css?v=20261127-complete-01">
+<div id="offline" class="offline" role="status" hidden>You’re offline. This local preview is still available.</div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<button class="theme-toggle auth-theme" data-theme-toggle aria-label="Switch theme"></button><div class="page">
+
+<main><section class="group" aria-label="Account access">
+<button class="back" id="back" aria-label="Back to sign in" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 6-6 6 6 6"/></svg></button>
+<div class="intro"><div class="uploaded-brand" aria-label="Hexalabs"><span class="symbol-stage" aria-hidden="true"><img class="brand-symbol" src="assets/images/Hexa Lab logo syymbol.png" alt=""></span><span class="wordmark"><img src="assets/images/logo-text.png" alt="Hexalabs"></span></div><h1 id="title" hidden></h1><p id="subtitle" class="brand-tagline">Your workspace. One simple sign-in.</p></div>
+<div class="card"><div id="status" class="status" role="status" hidden></div>
+<form id="form" novalidate>
+<div class="field"><input id="user" name="username" autocomplete="username" placeholder=" " required aria-describedby="user-error"><label for="user">User ID</label><p class="error-text" id="user-error" hidden>Enter your User ID.</p></div>
+<div class="field password" id="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required aria-describedby="password-error"><label for="password">Password</label><button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="m4 3 16 18" hidden/></svg></button><p class="error-text" id="password-error" hidden>Enter your password.</p></div>
+<div class="options" id="options"><label class="remember"><input type="checkbox" id="remember">Remember me</label><a href="#recovery" id="forgot">Forgot password?</a></div>
+<button class="primary" id="submit" type="submit"><span id="button-label">Sign in</span><svg id="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+</form><p class="help">New student? <a href="app/screens/signup.html">Sign up</a> · <a href="website/landing.html">Home</a></p></div>
+
+</section></main><footer class="footer"><span>© 2026 Hexalabs. All rights reserved.</span><span>Management, made simpler.</span></footer></div>
+<script>
+(()=>{const glow=document.querySelector('.cursor-glow'),allowed=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');let targetX=0,targetY=0,x=0,y=0,frame=0,ready=false;
+function draw(){x+=(targetX-x)*.055;y+=(targetY-y)*.055;glow.style.transform=`translate3d(${x-380}px,${y-380}px,0)`;if(Math.abs(targetX-x)+Math.abs(targetY-y)>.2)frame=requestAnimationFrame(draw);else frame=0}
+function hide(){glow.classList.remove('visible');ready=false;if(frame)cancelAnimationFrame(frame);frame=0}
+window.addEventListener('pointermove',event=>{if(!allowed.matches||event.pointerType!=='mouse')return;targetX=event.clientX;targetY=event.clientY;if(!ready){x=targetX;y=targetY;ready=true}glow.classList.add('visible');if(!frame)frame=requestAnimationFrame(draw)},{passive:true});document.documentElement.addEventListener('pointerleave',hide);window.addEventListener('blur',hide);allowed.addEventListener('change',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});})();
+
+
+const $=id=>document.getElementById(id);let recovery=false;
+function message(text,type=''){$('status').textContent=text;$('status').className='status '+type;$('status').hidden=false}
+function mode(value){recovery=value;document.querySelector('.group').classList.toggle('recovery',value);$('title').textContent='';$('title').hidden=true;$('subtitle').textContent=value?'Enter your User ID to recover access.':'Your workspace. One simple sign-in.';$('password-field').hidden=value;$('password').disabled=value;$('options').hidden=value;$('back').hidden=!value;$('button-label').textContent=value?'Continue':'Sign in';$('status').hidden=true;for(const id of ['user','password']){ $(id).removeAttribute('aria-invalid');$(id).parentElement.classList.remove('error');$(id+'-error').hidden=true}if(value)$('user').focus()}
+$('forgot').onclick=e=>{e.preventDefault();mode(true)};$('back').onclick=()=>mode(false);
+$('eye').onclick=()=>{const show=$('password').type==='password';$('password').type=show?'text':'password';$('eye').setAttribute('aria-label',show?'Hide password':'Show password');$('eye').setAttribute('aria-pressed',show);$('slash').style.display=show?'block':'none';$('slash').removeAttribute('hidden')};
+for(const id of ['user','password'])$(id).addEventListener('input',()=>{$(id).parentElement.classList.remove('error');$(id).removeAttribute('aria-invalid');$(id+'-error').hidden=true;$('status').hidden=true});
+$('form').onsubmit=e=>{e.preventDefault();let first;for(const id of recovery?['user']:['user','password']){let invalid=!$(id).value.trim();$(id).parentElement.classList.toggle('error',invalid);$(id+'-error').hidden=!invalid;$(id).setAttribute('aria-invalid',invalid);if(invalid&&!first)first=$(id)}if(first){first.focus();return}if(!navigator.onLine){message('You’re offline. Reconnect to continue the preview.','error');return}$('submit').disabled=true;$('button-label').textContent=recovery?'Checking…':'Signing in…';setTimeout(()=>{$('submit').disabled=false;$('button-label').textContent=recovery?'Continue':'Sign in';message(recovery?'Recovery preview complete. In the connected portal, your administrator would help restore access. No request was sent.':'Sign-in preview complete. Your details were not sent or saved.','success');if(!recovery){if(window.AppAuthContext){location.assign(window.HexaPaths.resolve(window.AppAuthContext.loginDestination()));return}if(new URLSearchParams(location.search).get('portal')==='student'){const selected=new URLSearchParams(location.search).get('course');location.assign(window.HexaPaths.resolve(['ielts','web','elementary','secondary','problem-solving'].includes(selected)?'student-course-workspace.html?course='+encodeURIComponent(selected):'student-dashboard-photo.html'));return}const link=document.createElement('a');link.href=window.HexaPaths.resolve('super-admin/dashboard.html');link.textContent=' Open sample dashboard →';$('status').appendChild(link)}},700)};
+
+function offline(){$('offline').hidden=navigator.onLine}window.addEventListener('online',offline);window.addEventListener('offline',offline);offline();
+</script>
+<link rel="stylesheet" href="assets/css/shared/auth-branding.css?v=20261127-complete-01"><script src="assets/js/shared/auth-branding.js?v=20261127-complete-01"></script><script src="assets/js/shared/theme-toggle-icons.js?v=20261127-complete-01"></script><link rel="stylesheet" href="assets/css/mobile-app/app-auth-context.css?v=20261127-complete-01">
+<script>
+/* Public app entry keeps the selected course and request intent through auth. */
+(()=>{
+  const params=new URLSearchParams(location.search);
+  if(params.get('mode')!=='app')return;
+  const names={ielts:'IELTS',pte:'PTE',web:'Web Development',elementary:'Elementary Typing',secondary:'Secondary Typing','problem-solving':'Advanced Problem Solving'};
+  let selected=Object.hasOwn(names,params.get('course'))?params.get('course'):'';
+  const intent=['demo','enroll'].includes(params.get('intent'))?params.get('intent'):'';
+  const signup=document.querySelector('#signup');
+  function courseId(){return signup&&Object.hasOwn(names,signup.elements.course.value)?signup.elements.course.value:selected}
+  function route(page,extra={}){
+    const query=new URLSearchParams({mode:'app',...extra});
+    const id=courseId();if(id)query.set('course',id);if(intent)query.set('intent',intent);
+    return page+'?'+query;
+  }
+  window.AppAuthContext={
+    loginUrl:()=>route('login.html',{portal:'student'}),
+    loginDestination:()=>{const id=courseId();return id?(intent?'app-request.html?course='+encodeURIComponent(id)+'&intent='+intent+'&context=student':'app-course.html?course='+encodeURIComponent(id)+'&context=student'):'student-dashboard-photo.html'}
+  };
+  document.body.classList.add('app-auth');
+  document.querySelector('a[href$="pages.html"]')?.remove();
+  const header=document.createElement('header');header.className='app-auth-header';
+  const back=document.createElement('a');back.className='app-auth-back';
+  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
+  header.append(back);document.body.prepend(header);
+  const summary=document.createElement('div');summary.className='app-auth-course';
+  const label=document.createElement('small');label.textContent=intent==='demo'?'YOUR DEMO REQUEST':intent==='enroll'?'YOUR COURSE REGISTRATION':'YOUR SELECTED COURSE';
+  const title=document.createElement('strong');summary.append(label,title);
+  document.querySelector('form')?.before(summary);
+  if(signup&&intent){const field=document.createElement('input');field.type='hidden';field.name='intent';field.value=intent;signup.append(field)}
+  function sync(){
+    const id=courseId();summary.hidden=!id;title.textContent=names[id]||'';
+    back.href=window.HexaPaths.resolve(id?'app-course.html?course='+encodeURIComponent(id):'app-welcome.html');
+    back.innerHTML=icon+'<span>'+(id?'Course details':'Welcome')+'</span>';
+    document.querySelectorAll('.help a').forEach(link=>{
+      const raw=link.getAttribute('href')||'';
+      if(raw.startsWith('#'))return;
+      const target=new URL(window.HexaPaths.resolve(link.href),document.baseURI).pathname.split('/').pop();
+      if(target.startsWith('signup.html'))link.href=window.HexaPaths.resolve(route('signup.html'));
+      else if(target.startsWith('login.html'))link.href=window.HexaPaths.resolve(route('login.html',{portal:'student'}));
+      else if(target==='landing.html')link.href=window.HexaPaths.resolve('app/screens/app-welcome.html');
+      else if(target==='dashboard.html')link.closest('.help').classList.add('app-auth-sample-link');
+    });
+  }
+  signup?.elements.course.addEventListener('change',sync);
+  sync();
+})();
+</script>
+</html>
+
+
+
+
+
+<script>if(new URLSearchParams(location.search).get("recovery")==="1")document.getElementById("forgot")?.click()</script>

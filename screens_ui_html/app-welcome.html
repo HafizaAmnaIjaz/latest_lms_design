@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-app-screen="app-welcome.html"><head>
+<base href="../../">
+<link rel="stylesheet" href="assets/css/shared/preloader.css?v=20261127-complete-01">
+<script src="assets/js/shared/preloader.js?v=20261127-complete-01"></script>
+<link rel="stylesheet" href="assets/css/shared/logout-confirm.css?v=20261127-complete-01">
+<script defer src="assets/js/shared/logout-confirm.js?v=20261127-complete-01"></script>
+
+
+<script>for(const method of ['replaceState','pushState']){const original=history[method].bind(history);history[method]=function(state,title,url){return original(state,title,typeof url==='string'&&/^[?#]/.test(url)?new URL(url,location.href).href:url)}}</script>
+<script src="assets/js/shared/package-paths.js?v=20261127-complete-01"></script>
+<script data-view-defaults>
+(()=>{const defaults=new URLSearchParams(""),url=new URL(location.href);for(const [key,value]of defaults)if(!url.searchParams.has(key))url.searchParams.set(key,value);if(url.href!==location.href)history.replaceState(null,'',url.href)})();
+</script>
+<!-- HEXALABS | APP SCREEN | app/screens/app-welcome.html | Current source: app-welcome.html | Assets and data are shared once at package /assets. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Welcome · Student App</title><script src="assets/js/shared/theme.js?v=20261127-complete-01"></script><link rel="stylesheet" href="assets/css/mobile-app/app-public.css?v=20261127-complete-01"><meta name="hexalabs-build" content="20261127-complete-01"></head>
+<body data-public-page="welcome"><div id="public-root">
+<!-- Default public app view. assets/js/mobile-app/app-public.js?v=20261126-discovery-cards binds actions and applies the selected course. -->
+<div class="public-shell">
+<header class="public-header">
+<a class="public-brand" href="app/screens/app-welcome.html" aria-label="App home">
+<img class="public-brand-symbol" src="assets/images/Hexa Lab logo syymbol.png" alt="" data-original-src="assets/images/Hexa Lab logo syymbol.png">
+<img class="public-wordmark" src="assets/images/logo-text.png" alt="Hexalabs" data-original-src="assets/images/logo-text.png">
+</a>
+<div class="public-header-actions">
+<button class="public-icon-button" type="button" data-theme-toggle="" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg data-theme-icon="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z">
+</path>
+</svg>
+</button>
+</div>
+</header>
+<main class="public-main ">
+<div class="welcome-heading">
+<p class="public-eyebrow">A new chapter starts here</p>
+<h1 class="public-title">Your next step.<br>
+<span>Your way.</span>
+</h1>
+<p class="public-subtitle">Find a course, meet your learning goals and build what comes next.</p>
+</div>
+<div class="welcome-visual">
+<img src="assets/images/course-thumbnail-language.png" alt="An open notebook and books in a bright study space">
+<div class="welcome-visual-label">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1v15">
+</path>
+</svg>
+<span>Explore first. Join when you’re ready.</span>
+</div>
+</div>
+<div class="welcome-actions">
+<a class="public-button" href="app/screens/app-explore.html">Explore courses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</a>
+<a class="public-button secondary" href="app/screens/signup.html?mode=app">Create an account</a>
+</div>
+<p class="welcome-login">Already a student? <a class="public-text-link" href="app/screens/login.html?mode=app&amp;portal=student">Log in</a>
+</p>
+<div class="welcome-capabilities">
+<div>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1v15">
+</path>
+</svg>
+<span>Explore courses</span>
+</div>
+<div>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3a8 8 0 0 1 16 0v3">
+</path>
+</svg>
+<span>Learn with trainers</span>
+</div>
+<div>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 20V9m6 11V4m6 16v-7m5 7H2">
+</path>
+</svg>
+<span>Track your progress</span>
+</div>
+</div>
+</main>
+</div>
+</div><noscript><p>Please enable JavaScript to explore the app. <a href="app/screens/login.html?mode=app&amp;portal=student">Log in</a> or <a href="app/screens/signup.html?mode=app">sign up</a>.</p></noscript><script src="assets/js/shared/student-quiz-data.js?v=20261127-complete-01"></script><script src="assets/js/shared/student-course-data.js?v=20261127-complete-01"></script><script src="assets/js/mobile-app/app-public.js?v=20261127-complete-01"></script><script src="assets/js/shared/theme-toggle-icons.js?v=20261127-complete-01"></script></body></html>

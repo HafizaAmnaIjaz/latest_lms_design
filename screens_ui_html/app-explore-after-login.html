@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-app-screen="app-explore-after-login.html"><head>
+<base href="../../">
+<link rel="stylesheet" href="assets/css/shared/preloader.css?v=20261127-complete-01">
+<script src="assets/js/shared/preloader.js?v=20261127-complete-01"></script>
+<link rel="stylesheet" href="assets/css/shared/logout-confirm.css?v=20261127-complete-01">
+<script defer src="assets/js/shared/logout-confirm.js?v=20261127-complete-01"></script>
+
+
+<script>for(const method of ['replaceState','pushState']){const original=history[method].bind(history);history[method]=function(state,title,url){return original(state,title,typeof url==='string'&&/^[?#]/.test(url)?new URL(url,location.href).href:url)}}</script>
+<script src="assets/js/shared/package-paths.js?v=20261127-complete-01"></script>
+<script data-view-defaults>
+(()=>{const defaults=new URLSearchParams("context=student"),url=new URL(location.href);for(const [key,value]of defaults)if(!url.searchParams.has(key))url.searchParams.set(key,value);if(url.href!==location.href)history.replaceState(null,'',url.href)})();
+</script>
+<!-- HEXALABS | APP SCREEN | app/screens/app-explore-after-login.html | Current source: app-explore-after-login.html | Assets and data are shared once at package /assets. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Explore courses · Student App</title><script src="assets/js/shared/theme.js?v=20261127-complete-01"></script><link rel="stylesheet" href="assets/css/mobile-app/app-public.css?v=20261127-complete-01"><meta name="hexalabs-build" content="20261127-complete-01"></head>
+<body data-public-page="explore"><div id="public-root">
+<!-- Default public app view. assets/js/mobile-app/app-public.js?v=20261126-discovery-cards binds actions and applies the selected course. -->
+<div class="public-shell">
+<header class="public-header">
+<a class="public-icon-button" href="app/screens/app-welcome.html" aria-label="Back">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m14 6-6 6 6 6">
+</path>
+</svg>
+</a>
+<span class="public-header-title">Courses</span>
+<div class="public-header-actions">
+<button class="public-icon-button" type="button" data-theme-toggle="" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg data-theme-icon="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z">
+</path>
+</svg>
+</button>
+<a class="public-login-link" href="app/screens/login.html?mode=app&amp;portal=student&amp;course=ielts">Log in</a>
+</div>
+</header>
+<main class="public-main ">
+<div class="public-heading">
+<p class="public-eyebrow">Find your next chapter</p>
+<h1 class="public-title">Explore courses</h1>
+<p class="public-subtitle">Browse the details before you sign up.</p>
+</div>
+<label class="public-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m20 20-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0">
+</path>
+</svg>
+<input id="public-course-search" type="search" placeholder="Search courses or trainers" aria-label="Search courses or trainers">
+</label>
+<div class="public-pills" role="group" aria-label="Course categories">
+<button type="button" data-category="all" aria-pressed="true">All courses</button>
+<button type="button" data-category="Language &amp; communication" aria-pressed="false">Languages</button>
+<button type="button" data-category="Technology &amp; development" aria-pressed="false">Technology</button>
+<button type="button" data-category="Professional skills" aria-pressed="false">Skills</button>
+<button type="button" data-category="Thinking &amp; strategy" aria-pressed="false">Thinking</button>
+</div>
+<div class="public-list-heading">
+<h2>Available courses</h2>
+<span id="public-course-count" class="public-list-count" role="status">6 courses</span>
+</div>
+<div id="public-course-list" class="public-course-list">
+<a class="public-course-card" href="app/screens/app-course.html?course=ielts" aria-label="View IELTS course details">
+<img src="assets/images/course-thumbnail-language.png" alt="" loading="lazy">
+<div class="public-course-card-copy">
+<p class="public-course-category">Language &amp; communication</p>
+<h3>IELTS</h3>
+<p class="public-course-card-meta">1 month · 3 modules</p>
+<span class="public-text-link">View course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</span>
+</div>
+</a>
+<a class="public-course-card" href="app/screens/app-course.html?course=web" aria-label="View Web Development course details">
+<img src="assets/images/course-thumbnail-development.png" alt="" loading="lazy">
+<div class="public-course-card-copy">
+<p class="public-course-category">Technology &amp; development</p>
+<h3>Web Development</h3>
+<p class="public-course-card-meta">8 months · 2 modules</p>
+<span class="public-text-link">View course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</span>
+</div>
+</a>
+<a class="public-course-card" href="app/screens/app-course.html?course=elementary" aria-label="View Elementary Level 50 &amp; 60 WPM course details">
+<img src="assets/images/course-thumbnail-typing.png" alt="" loading="lazy">
+<div class="public-course-card-copy">
+<p class="public-course-category">Professional skills</p>
+<h3>Elementary Level 50 &amp; 60 WPM</h3>
+<p class="public-course-card-meta">Ask admissions · 3 modules</p>
+<span class="public-text-link">View course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</span>
+</div>
+</a>
+<a class="public-course-card" href="app/screens/app-course.html?course=secondary" aria-label="View Secondary Level 70 &amp; 80 WPM course details">
+<img src="assets/images/course-thumbnail-typing.png" alt="" loading="lazy">
+<div class="public-course-card-copy">
+<p class="public-course-category">Professional skills</p>
+<h3>Secondary Level 70 &amp; 80 WPM</h3>
+<p class="public-course-card-meta">Ask admissions · 3 modules</p>
+<span class="public-text-link">View course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</span>
+</div>
+</a>
+<a class="public-course-card" href="app/screens/app-course.html?course=problem-solving" aria-label="View Advanced Problem Solving course details">
+<img src="assets/images/course-thumbnail-strategy.png" alt="" loading="lazy">
+<div class="public-course-card-copy">
+<p class="public-course-category">Thinking &amp; strategy</p>
+<h3>Advanced Problem Solving</h3>
+<p class="public-course-card-meta">Ask admissions · 3 modules</p>
+<span class="public-text-link">View course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</span>
+</div>
+</a>
+<a class="public-course-card" href="app/screens/app-course.html?course=pte" aria-label="View PTE course details">
+<img src="assets/images/course-thumbnail-language.png" alt="" loading="lazy">
+<div class="public-course-card-copy">
+<p class="public-course-category">Language &amp; communication</p>
+<h3>PTE</h3>
+<p class="public-course-card-meta">8 weeks · 3 modules</p>
+<span class="public-text-link">View course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</span>
+</div>
+</a>
+</div>
+</main>
+</div>
+</div><noscript><p>Please enable JavaScript to explore the app. <a href="app/screens/login.html?mode=app&amp;portal=student">Log in</a> or <a href="app/screens/signup.html?mode=app">sign up</a>.</p></noscript><script src="assets/js/shared/student-quiz-data.js?v=20261127-complete-01"></script><script src="assets/js/shared/student-course-data.js?v=20261127-complete-01"></script><script src="assets/js/mobile-app/app-public.js?v=20261127-complete-01"></script><script src="assets/js/shared/theme-toggle-icons.js?v=20261127-complete-01"></script></body></html>

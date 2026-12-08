@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-app-screen="student-feedback.html"><head>
+<base href="../../">
+<link rel="stylesheet" href="assets/css/shared/preloader.css?v=20261127-complete-01">
+<script src="assets/js/shared/preloader.js?v=20261127-complete-01"></script>
+<link rel="stylesheet" href="assets/css/shared/logout-confirm.css?v=20261127-complete-01">
+<script defer src="assets/js/shared/logout-confirm.js?v=20261127-complete-01"></script>
+
+
+<script>for(const method of ['replaceState','pushState']){const original=history[method].bind(history);history[method]=function(state,title,url){return original(state,title,typeof url==='string'&&/^[?#]/.test(url)?new URL(url,location.href).href:url)}}</script>
+<script src="assets/js/shared/package-paths.js?v=20261127-complete-01"></script>
+<script data-view-defaults>
+(()=>{const defaults=new URLSearchParams(""),url=new URL(location.href);for(const [key,value]of defaults)if(!url.searchParams.has(key))url.searchParams.set(key,value);if(url.href!==location.href)history.replaceState(null,'',url.href)})();
+</script>
+<!-- HEXALABS | APP SCREEN | app/screens/student-feedback.html | Current source: student-feedback.html | Assets and data are shared once at package /assets. -->
+<script src="assets/js/student-lms/student-branding-start.js?v=20261127-complete-01"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feedback · Hexalabs LMS</title><link rel="stylesheet" href="assets/css/student-lms/student-lms.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-lms-premium.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-lms-photo.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-learning-studio.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-dashboard-refinement.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-superadmin-alignment.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-cursor-gradient.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-attendance.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/shared/components.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-flashcards.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/shared/student-status-tags.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-mobile-branding.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-support-launcher.css?v=20261127-complete-01"><script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("quiz-embedded");</script>
+<link rel="stylesheet" href="assets/css/student-lms/student-assessments.css?v=20261127-complete-01">
+<link rel="stylesheet" href="assets/css/student-lms/student-progress.css?v=20261127-complete-01"><style>
+.feedback-panel { padding: clamp(16px, 2vw, 24px); }
+.feedback-panel .progress-tabs { margin-bottom: 16px; padding-bottom: 10px; }
+.feedback-panel .progress-tabs button[aria-selected=true] { color: var(--primary); }
+.feedback-panel .progress-tabs button[aria-selected=true]::after { bottom: -11px; }
+.feedback-form-heading { margin-bottom: 14px; }
+#student-feedback-page-form {
+  --border: var(--lms-border, var(--line));
+  --surface: var(--card);
+  --field-focus: var(--lms-accent, var(--primary));
+  --field-ring: color-mix(in srgb, var(--field-focus) 22%, transparent);
+}
+.feedback-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.feedback-details { display: contents; }
+.feedback-ratings-panel, .feedback-comments, .feedback-response { grid-column: 1 / -1; min-width: 0; }
+.feedback-ratings-panel h3 { margin-bottom: 4px; }
+.feedback-ratings-panel p { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.feedback-comments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.feedback-comments textarea { height: 84px; }
+.feedback-ratings td, .feedback-ratings th { padding: 9px 12px; }
+.feedback-ratings td:not(:first-child), .feedback-ratings th:not(:first-child) { text-align: center; }
+.feedback-ratings label { display: grid; place-items: center; min-height: 24px; cursor: pointer; }
+.feedback-ratings input[type=radio] { width: auto; margin: 0; accent-color: var(--lms-button, var(--primary)); }
+.feedback-ratings td label span { display: none; }
+#student-feedback-page-form .form-actions { margin-top: 14px; }
+#student-feedback-status:empty, #student-feedback-page-form .form-actions[hidden] { display: none; }
+@media (max-width: 760px) {
+  .feedback-fields, .feedback-comments { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .feedback-ratings tr { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .feedback-ratings td:first-child { grid-column: 1/-1; }
+  .feedback-ratings td:nth-child(2) { grid-column: auto; grid-row: auto; }
+  .feedback-ratings td label { display: flex; justify-content: center; align-items: center; gap: 4px; }
+  .feedback-ratings td label span { display: inline; }
+}
+ 
+.feedback-response {
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.feedback-response h3 { margin: 16px 0 8px; font-size: 16px; }
+.feedback-response h3 span, .trainer-report-date { color: var(--muted); font-size: 12px; font-weight: 400; }
+.trainer-report-meta, .trainer-report-comments { display: grid; gap: 10px; margin: 0; }
+.trainer-report-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.trainer-report-meta > div, .trainer-report-comments > div {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--soft);
+}
+.feedback-response dt { color: var(--muted); font-size: 12px; }
+.feedback-response dd { margin: 4px 0 0; color: var(--ink); font-size: 14px; }
+.trainer-ratings {
+  width: 100%; border: 1px solid var(--border); border-radius: 10px;
+  border-collapse: separate; border-spacing: 0; overflow: hidden;
+  background: var(--surface); color: var(--ink); font-size: 13px;
+}
+.trainer-ratings :is(th, td) { padding: 10px 12px; }
+.trainer-ratings th { text-align: left; }
+.trainer-ratings thead {
+  background: var(--lms-button, #0a287c);
+  color: var(--lms-button-ink, white);
+}
+.trainer-ratings tbody th { font-weight: 500; }
+.trainer-ratings tbody tr + tr > * { border-top: 1px solid var(--border); }
+.trainer-ratings tbody tr:nth-child(even) { background: var(--lms-tint, var(--soft)); }
+.trainer-ratings tr > :last-child { width: 76px; text-align: center; }
+.trainer-rating-value {
+  display: inline-grid; place-items: center; min-width: 28px; min-height: 26px;
+  border: 1px solid var(--border); border-radius: 7px;
+  background: var(--surface); color: var(--primary); font-weight: 650;
+}
+.trainer-report-date { margin-top: 12px; text-align: right; }
+@media (max-width: 480px) { .trainer-report-meta { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="assets/css/shared/responsive-actions.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-dark-fixes.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-feedback-design.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/student-lms/student-app-layout.css?v=20261127-complete-01"><meta name="hexalabs-build" content="20261127-complete-01"></head>
+<body><div class="mobile-shade" id="shade"></div><aside class="sidebar" id="sidebar"><a class="brand" href="app/screens/student-dashboard-photo.html"><img src="assets/images/logo-text.png" alt="Hexalabs"><span>LEARNING SPACE</span></a><button class="mobile-close icon-button" aria-label="Close navigation">×</button><div class="workspace-label"><span class="live-dot"></span> STUDENT WORKSPACE</div><nav id="navigation" aria-label="Student navigation"></nav><div class="sidebar-bottom"><div class="mentor-icon">✦</div><strong>A little progress, every day.</strong><p>Your next milestone is closer than you think.</p><button class="text-button" data-panel="Support">Need a hand? <span class="lms-action-arrow" aria-hidden="true">↗</span></button></div></aside>
+<div class="shell"><header class="topbar"><div class="header-left"><button class="icon-button mobile-menu" aria-label="Open navigation">☰</button><span class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></span></div><div class="header-actions"><button class="icon-button" id="search-toggle" aria-label="Search your learning space"></button><button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode"></button><button class="icon-button notification-button" id="notifications" aria-label="Open notifications"><span class="notification-dot"></span></button><span class="header-divider"></span><button class="account" data-panel="My profile"><span class="avatar small">KA</span><span><strong>Khalid</strong><small>Student account</small></span><span class="chevron">⌄</span></button></div><div class="search-popover" id="search-popover" hidden><label for="global-search">Find something in your learning space</label><input id="global-search" placeholder="Courses, assignments, fees…" autocomplete="off"><div id="search-results"></div></div></header>
+<main hidden><div class="page-heading"><div><div class="eyebrow">YOUR LEARNING, IN FOCUS</div><h1>Welcome back, Khalid <span class="wave">✦</span></h1><p>Small steps today. Extraordinary possibilities tomorrow.</p></div><button class="button secondary" data-panel="Course timings" id="schedule-button"></button></div>
+<section class="hero" aria-label="Continue learning"><div class="hero-copy"><div class="hero-label"><span class="live-dot"></span> YOUR PERSONAL LEARNING SPACE</div><h2>A little more curious.<br><span>A lot more capable.</span></h2><p>Continue your journey, stay on top of your classes, and turn your ambition into your next achievement.</p><div class="hero-buttons"><button class="button white" data-course="0">Resume learning <span class="lms-action-arrow" aria-hidden="true">↗</span></button><button class="hero-link" data-panel="My courses">Explore my courses →</button></div><div class="hero-foot"><span class="hero-avatar">K</span><div><strong>Khalid</strong><span>Student ID · HX-0174 <i>•</i> Main Campus</span></div><span class="student-active">● Active student</span></div></div><div class="hero-art"><div class="hex hex-one"></div><div class="hex hex-two"></div><div class="hex hex-three"></div><div class="progress-orbit"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" class="ring-base"/><circle cx="100" cy="100" r="82" class="ring-value"/></svg><div><small>YOUR OVERALL PROGRESS</small><strong>68<span>%</span></strong><p>One lesson closer.</p></div></div><div class="hero-achievement"><span>✧</span><div><strong>Consistency looks good on you.</strong><small>3 learning days completed this week</small></div></div></div></section>
+<section class="stats" aria-label="Learning summary"><button class="stat" data-panel="My courses"><span class="stat-icon blue" data-icon="book"></span><span><small>Enrolled courses</small><strong>04 <em>Keep exploring</em></strong></span></button><button class="stat" data-panel="Assignments"><span class="stat-icon amber" data-icon="clipboard"></span><span><small>Pending assignments</small><strong>02 <em>Ready for your ideas</em></strong></span></button><button class="stat" data-panel="Attendance"><span class="stat-icon green" data-icon="check"></span><span><small>Overall attendance</small><strong>92% <em class="positive">Looking good ↗</em></strong></span></button><button class="stat" data-panel="Course progress"><span class="stat-icon purple" data-icon="chart"></span><span><small>Learning progress</small><strong>68% <em>Every lesson matters</em></strong></span></button></section>
+<div class="dashboard-grid"><div class="main-column"><section class="section" id="courses"><div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>My learning journey</h2></div><button class="text-button" data-panel="My courses">All courses <span class="lms-action-arrow" aria-hidden="true">↗</span></button></div><div class="course-grid" id="course-grid"></div></section><section class="notice-section section" id="notice-section"><div class="section-heading"><div><div class="eyebrow">STAY IN THE KNOW</div><h2>Notice board <span class="count">12</span></h2></div><div class="heading-actions"><button class="text-button muted" id="hide-notices">Hide</button><button class="text-button" data-panel="Notice board">View all ↗</button></div></div><div id="notice-list"></div></section><button class="restore-notices button secondary" id="restore-notices" hidden>Show notice board <span>＋</span></button></div><div class="right-column"><section class="section schedule-card"><div class="section-heading"><div><div class="eyebrow">MAKE ROOM TO GROW</div><h2>Up next</h2></div><span class="calendar-date">WED <b>11</b></span></div><div class="next-class"><span class="pill green-pill">NEXT CLASS</span><h3>IELTS · Speaking practice</h3><p>With Ayesha Ahmed</p><div class="class-time"><span data-icon="clock"></span><strong>04:00 – 05:30 PM</strong><small>Today</small></div><div class="class-meta"><span>Online classroom</span><span>Batch 04</span></div><button class="button primary full" data-panel="Class details">View class details <span class="lms-action-arrow" aria-hidden="true">↗</span></button></div><div class="upcoming-item"><span class="date-tile">NOV<b>13</b></span><div><strong>Listening assessment</strong><p>IELTS · 10:00 AM</p></div><button class="icon-button" data-panel="Assessment test" aria-label="View listening assessment">↗</button></div><button class="text-button full" data-panel="Course timings">View full schedule →</button></section><section class="section quick-card"><div class="section-heading"><h2>Your shortcuts</h2><span class="muted">↗</span></div><div class="quick-grid" id="quick-grid"></div></section><section class="support-card"><span class="support-mark">✳</span><div><h3>Learning is better together.</h3><p>Questions? Your learning team is here to help.</p><button class="text-button" data-panel="Support">Let’s talk <span class="lms-action-arrow" aria-hidden="true">↗</span></button></div></section></div></div><footer><span>© 2026 Hexalabs. Keep moving forward.</span><div><button data-panel="Privacy policy">Privacy</button><button data-panel="Support">Help centre</button><span>Made for your next chapter <span class="footer-star">✦</span></span></div></footer></main><template id='feedback-content'>
+  <div class="page-heading"><div><h1>Feedback</h1><p>Share feedback about your course or trainer.</p></div></div>
+  <section class="attendance-record-panel progress-workspace feedback-panel" aria-labelledby="feedback-title">
+    <div class="progress-tabs" role="tablist" aria-label="Feedback type"><button type="button" role="tab" id="course-feedback-link">Learning experience</button><button type="button" role="tab" id="trainer-feedback-link">Trainer feedback</button></div>
+    <div class="feedback-form-heading"><h2 id="feedback-title">Learning experience</h2></div>
+    <form id="student-feedback-page-form">
+      <div class="feedback-fields">
+        <div class="ui-field is-select"><select id="feedback-recipient" name="recipient" aria-label="Course" required></select><label id="feedback-recipient-label" for="feedback-recipient">Course</label></div>
+        <div class="feedback-details"></div>
+      </div>
+      <div class="form-actions"><button class="button primary" type="submit">Save feedback</button></div>
+      <p role="status" id="student-feedback-status"></p>
+    </form>
+  </section>
+</template></div>
+<dialog id="detail-dialog"><div class="dialog-top"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h2 id="dialog-title"></h2></div><button class="icon-button" id="close-dialog" aria-label="Close details">×</button></div><div id="dialog-content"></div></dialog><div class="toast" id="toast" role="status" hidden></div><script src="assets/js/vendor/gsap.min.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-lms.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-lms-motion.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-lms-photo.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-learning-studio.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-lms-polish.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-notice-carousel.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-course-refinement.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-attachments.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-cursor-gradient.js?v=20261127-complete-01"></script><script src="assets/js/shared/contact-dropdowns.js?v=20261127-complete-01"></script><script src="assets/js/shared/student-quiz-data.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-attendance.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-course-timings.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-results.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-fees.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-assignments.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-flashcards.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-assessments.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-quizzes.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-progress.js?v=20261127-complete-01"></script><script src="assets/js/shared/student-course-data.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-course-card.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-courses.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-course-workspace.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-gsap-motion.js?v=20261127-complete-01"></script><script src="assets/js/shared/student-status-tags.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-mobile-branding.js?v=20261127-complete-01"></script><button type="button" class="lms-support-launcher" aria-label="Open support chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg></button><script src="assets/js/shared/student-chat-store.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-support-launcher.js?v=20261127-complete-01"></script><script>
+  const trainer = new URLSearchParams(location.search).get("type") === "trainer";
+  const type = trainer ? "trainer" : "learning";
+  const main = document.querySelector("main");
+  const footer = main.querySelector("footer");
+  main.replaceChildren(document.querySelector("#feedback-content").content, footer);
+  main.hidden = false;
+  const navigation = document.querySelector("#navigation");
+  navigation.querySelectorAll('[aria-current="page"], .active').forEach((item) => {
+    item.classList.remove("active");
+    item.removeAttribute("aria-current");
+  });
+  const feedbackLink = navigation.querySelector('[data-panel="Feedback"]');
+  feedbackLink?.classList.add("active");
+  feedbackLink?.setAttribute("aria-current", "page");
+  const form = document.querySelector("#student-feedback-page-form");
+  const status = document.querySelector("#student-feedback-status");
+  if (trainer) document.querySelector("#feedback-title").textContent = "Trainer feedback";
+  for (const [id, active, url] of [
+    ["course-feedback-link", !trainer, "student-feedback.html"],
+    ["trainer-feedback-link", trainer, "student-feedback.html?type=trainer"]
+  ]) {
+    const tab = document.getElementById(id);
+    tab.setAttribute("aria-selected", String(active));
+    tab.onclick = () => { if (!active) location.href = window.HexaPaths.resolve(url); };
+  }
+  document.querySelector('#navigation [data-panel="Feedback"]')?.setAttribute("aria-current", "page");
+  const courses = window.StudentCourseCatalogue.enrolled;
+  const recipient = form.elements.recipient;
+  recipient.add(new Option("Select enrolled course", ""));
+  for (const course of courses) recipient.add(new Option(course.name, course.id));
+  window.enhanceContactDropdowns?.(form);
+  const details = form.querySelector(".feedback-details");
+  if (trainer) {
+    document.querySelector("#feedback-title").textContent = "Trainer Feedback Response";
+    form.querySelector(".form-actions").hidden = true;
+    recipient.addEventListener("change", () => {
+      const course = courses.find(item => item.id === recipient.value);
+      details.replaceChildren();
+      status.textContent = "";
+      if (!course) return;
+      if (course.id === "elementary") {
+        const response = document.createElement("section");
+        response.className = "feedback-response";
+        response.innerHTML = `<h3>Trainer evaluation</h3>
+          <dl class="trainer-report-comments">
+            <div><dt>What went well</dt><dd>Your typing accuracy improved during the 50 WPM exercises.</dd></div>
+            <div><dt>Recommended next step</dt><dd>Practise for 10 minutes at 50 WPM. Once you can maintain 95% accuracy, move on to the 60 WPM exercises.</dd></div>
+          </dl>
+          <p class="trainer-report-date">Sample response · Learning team</p>`;
+        details.append(response);
+        return;
+      }
+      const reports = {
+        ielts: {
+          date: "04 Feb 2026",
+          trainer: "Muhammad Khalid",
+          ratings: [4, 2, 3, 4, 4, 5],
+          strengths: "Key strengths",
+          improvements: "Areas of improvement",
+          recommendation: "Recommendations",
+          submitted: "14 Nov 2026 at 19:57"
+        }
+      };
+      const report = reports[course.id];
+      if (!report) {
+        status.textContent = "No trainer feedback response found.";
+        return;
+      }
+      const areas = [
+        "Understanding of lesson objectives and content",
+        "Communication and clarity of instruction",
+        "Engagement and student participation",
+        "Feedback and assessment support",
+        "Knowledge and expertise of trainer",
+        "Time management and organization"
+      ];
+      const response = document.createElement("section");
+      response.className = "feedback-response";
+      response.innerHTML = `<dl class="trainer-report-meta">
+        <div><dt>Course date</dt><dd>${report.date}</dd></div>
+        <div><dt>Trainer name</dt><dd>${report.trainer}</dd></div>
+      </dl>
+      <h3>Trainer ratings <span>(1 to 5)</span></h3>
+      <table class="trainer-ratings">
+        <thead><tr><th scope="col">Assessment area</th><th scope="col">Rating</th></tr></thead>
+        <tbody>${areas.map((area, i) => `<tr><th scope="row">${area}</th><td><div class="trainer-rating-score" aria-label="${report.ratings[i]} out of 5"><span class="trainer-rating-track" aria-hidden="true"><i style="width:${report.ratings[i]*20}%"></i></span><span class="trainer-rating-value">${report.ratings[i]}<small>/5</small></span></div></td></tr>`).join("")}</tbody>
+      </table>
+      <h3>Trainer comments</h3>
+      <dl class="trainer-report-comments">
+        <div><dt>Strengths</dt><dd>${report.strengths}</dd></div>
+        <div><dt>Areas for improvement</dt><dd>${report.improvements}</dd></div>
+        <div><dt>Overall recommendation</dt><dd>${report.recommendation}</dd></div>
+      </dl>
+      <p class="trainer-report-date">Sample response · Submitted ${report.submitted}</p>`;
+      details.append(response);
+    });
+  } else {
+    const statements = [
+      "Course content matches objectives and expectations",
+      "Trainer demonstrated strong subject knowledge",
+      "Training methodology and delivery style was effective",
+      "Visual aids and training materials were helpful",
+      "Interaction, queries and discussions were encouraged",
+      "Workstation, environment and facilities were good",
+      "Duration, pace and scheduling were appropriate",
+      "Overall, I am highly satisfied with this course"
+    ];
+    const questions = [
+      "What did you like most about the course?",
+      "What aspects of the course could be improved?",
+      "How will this course help you in your workplace?",
+      "Additional comments (optional)"
+    ];
+    details.innerHTML = '<div class="ui-field is-date"><input id="feedback-course-date" type="date" name="courseDate"><label for="feedback-course-date">Course date</label></div><div class="ui-field"><input id="feedback-trainer" name="trainerName" placeholder=" " readonly><label for="feedback-trainer">Trainer name</label></div><section class="feedback-ratings-panel"><h3>Course ratings</h3><p>1 = Poor, 5 = Excellent</p>'
+      + '<div class="attendance-table-wrap wide"><table class="attendance-table feedback-ratings"><thead><tr><th scope="col">Evaluation statement</th>'+[1,2,3,4,5].map(score=>'<th scope="col">'+score+'</th>').join('')+'</tr></thead><tbody>'
+      + statements.map((statement,index) => '<tr><td>'+statement+'</td>'+[1,2,3,4,5].map(score=>'<td><label><input type="radio" aria-label="'+statement+' — '+score+'" name="rating'+index+'" value="'+score+'" required><span>'+score+'</span></label></td>').join('')+'</tr>').join('')+'</tbody></table></div></section><div class="feedback-comments">' 
+      + questions.map((question,index)=>'<div class="ui-field"><textarea id="feedback-answer-'+index+'" name="answer'+index+'" placeholder=" " rows="3" maxlength="2000"></textarea><label for="feedback-answer-'+index+'">'+question+'</label></div>').join('') + '</div>';
+    recipient.addEventListener("change", () => {
+      const course = courses.find(item=>item.id===recipient.value);
+      form.elements.trainerName.value = course?.trainer || "";
+    });
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (trainer) return;
+    const course = courses.find(item=>item.id===recipient.value);
+    if (!course) return;
+    try {
+      const entries = JSON.parse(localStorage.getItem("hexalabs-student-feedback") || "[]");
+      entries.push({...Object.fromEntries(new FormData(form)), type, courseId:course.id, subject:course.name, trainer:course.trainer, department:course.category, createdAt:new Date().toISOString()});
+      localStorage.setItem("hexalabs-student-feedback", JSON.stringify(entries));
+      form.reset();
+      const trigger = form.querySelector(".contact-dropdown-trigger");
+      if (trigger) trigger.textContent = recipient.options[0].text;
+      status.textContent = "Feedback saved on this device.";
+    } catch {
+      status.textContent = "Feedback could not be saved on this device.";
+    }
+  });
+</script>
+<script src="assets/js/shared/theme-toggle-icons.js?v=20261127-complete-01"></script><script src="assets/js/student-lms/student-app-layout.js?v=20261127-complete-01"></script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

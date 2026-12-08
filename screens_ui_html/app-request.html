@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-app-screen="app-request.html"><head>
+<base href="../../">
+<link rel="stylesheet" href="assets/css/shared/preloader.css?v=20261127-complete-01">
+<script src="assets/js/shared/preloader.js?v=20261127-complete-01"></script>
+<link rel="stylesheet" href="assets/css/shared/logout-confirm.css?v=20261127-complete-01">
+<script defer src="assets/js/shared/logout-confirm.js?v=20261127-complete-01"></script>
+
+
+<script>for(const method of ['replaceState','pushState']){const original=history[method].bind(history);history[method]=function(state,title,url){return original(state,title,typeof url==='string'&&/^[?#]/.test(url)?new URL(url,location.href).href:url)}}</script>
+<script src="assets/js/shared/package-paths.js?v=20261127-complete-01"></script>
+<script data-view-defaults>
+(()=>{const defaults=new URLSearchParams(""),url=new URL(location.href);for(const [key,value]of defaults)if(!url.searchParams.has(key))url.searchParams.set(key,value);if(url.href!==location.href)history.replaceState(null,'',url.href)})();
+</script>
+<!-- HEXALABS | APP SCREEN | app/screens/app-request.html | Current source: app-request.html | Assets and data are shared once at package /assets. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Admission request · Student App</title><script src="assets/js/shared/theme.js?v=20261127-complete-01"></script><link rel="stylesheet" href="assets/css/mobile-app/app-public.css?v=20261127-complete-01"><link rel="stylesheet" href="assets/css/shared/components.css?v=20261127-complete-01"><meta name="hexalabs-build" content="20261127-complete-01"></head>
+<body data-public-page="request"><div id="public-root">
+<!-- Default public request view uses the same ui-field component as Super Admin. -->
+<div class="public-shell">
+<header class="public-header">
+<a class="public-icon-button" href="app/screens/app-course.html?course=ielts" aria-label="Back">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m14 6-6 6 6 6">
+</path>
+</svg>
+</a>
+<span class="public-header-title">Registration</span>
+<div class="public-header-actions">
+<button class="public-icon-button" type="button" data-theme-toggle="" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg data-theme-icon="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z">
+</path>
+</svg>
+</button>
+<a class="public-login-link" href="app/screens/login.html?mode=app&amp;portal=student&amp;course=ielts&amp;intent=enroll">Log in</a>
+</div>
+</header>
+<main class="public-main ">
+<div class="public-heading">
+<p class="public-eyebrow">Start your next chapter</p>
+<h1 class="public-title">Course registration</h1>
+<p class="public-subtitle">Share your details so admissions can help you join.</p>
+</div>
+<div class="public-selected-course">
+<img src="assets/images/course-thumbnail-language.png" alt="">
+<div>
+<small>Selected course</small>
+<strong>IELTS</strong>
+</div>
+</div>
+<form class="public-form" id="public-request-form">
+<div class="ui-field">
+<input id="request-name" name="name" autocomplete="name" placeholder=" " required="" maxlength="100" value="">
+<label for="request-name">Full name</label>
+</div>
+<div class="ui-field">
+<input id="request-phone" name="phone" type="tel" autocomplete="tel" placeholder=" " required="" minlength="7" maxlength="25" value="">
+<label for="request-phone">Contact number</label>
+</div>
+<div class="ui-field">
+<input id="request-email" name="email" type="email" autocomplete="email" placeholder=" " maxlength="254" value="">
+<label for="request-email">Email · optional</label>
+</div>
+<div class="public-field-pair">
+<div class="ui-field is-select">
+<select id="request-mode" name="mode" aria-label="Learning mode">
+<option value="">Discuss with admissions</option>
+<option>Online</option>
+<option>On campus</option>
+</select>
+<label for="request-mode">Learning mode</label>
+</div>
+<div class="ui-field is-select">
+<select id="request-schedule" name="schedule" aria-label="Preferred time">
+<option value="">No preference</option>
+<option>Morning</option>
+<option>Evening</option>
+<option>Weekend</option>
+</select>
+<label for="request-schedule">Preferred time</label>
+</div>
+</div>
+<div class="ui-field">
+<textarea id="request-message" name="message" maxlength="1000" placeholder=" ">
+</textarea>
+<label for="request-message">Message · optional</label>
+</div>
+<p class="public-form-error" id="public-request-error" role="alert" hidden="">
+</p>
+<button type="submit" class="public-button">Register interest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5">
+</path>
+</svg>
+</button>
+<p class="public-form-note">Preview: this request is saved on this device. Availability and admission are confirmed by your institute.</p>
+</form>
+</main>
+</div>
+</div><noscript><p>Please enable JavaScript to explore the app. <a href="app/screens/login.html?mode=app&amp;portal=student">Log in</a> or <a href="app/screens/signup.html?mode=app">sign up</a>.</p></noscript><script src="assets/js/shared/student-quiz-data.js?v=20261127-complete-01"></script><script src="assets/js/shared/student-course-data.js?v=20261127-complete-01"></script><script src="assets/js/shared/contact-dropdowns.js?v=20261127-complete-01"></script><script src="assets/js/mobile-app/app-public.js?v=20261127-complete-01"></script><script src="assets/js/shared/theme-toggle-icons.js?v=20261127-complete-01"></script></body></html>
